@@ -142,10 +142,6 @@ export const TaskSimulator = ({ tasks = 'sequential' }: { tasks: TaskMode }) => 
     };
   }, [isRunning, startTime, mode]);
 
-  useEffect(() => {
-    resetTasks();
-  }, [mode, resetTasks]);
-
   const getStatusColor = useCallback((status: Task['status']) => {
     switch (status) {
       case 'waiting':
@@ -177,8 +173,10 @@ export const TaskSimulator = ({ tasks = 'sequential' }: { tasks: TaskMode }) => 
   }, [mode]);
 
   const handleModeChange = useCallback((newMode: TaskMode) => {
+    if (newMode === mode) return;
     setMode(newMode);
-  }, []);
+    resetTasks();
+  }, [mode, resetTasks]);
 
   const handleActionButton = useCallback(() => {
     if (isRunning) {
@@ -219,7 +217,7 @@ export const TaskSimulator = ({ tasks = 'sequential' }: { tasks: TaskMode }) => 
     return task.status === 'running' ? baseColors.base : baseColors.light;
   };
 
-  const TimeAxis = () => {
+  const renderTimeAxis = () => {
     const totalDuration = Math.max(...taskList.map(task => 
       mode === 'sequential' 
         ? task.duration + (task.startTime ?? 0) - (startTime ?? 0)
@@ -394,7 +392,7 @@ export const TaskSimulator = ({ tasks = 'sequential' }: { tasks: TaskMode }) => 
 
       {explanation}
 
-      <TimeAxis />
+      {renderTimeAxis()}
 
       <div className="space-y-5">
         <AnimatePresence mode="wait">

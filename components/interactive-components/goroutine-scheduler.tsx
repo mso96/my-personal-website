@@ -220,7 +220,6 @@ export const GoroutineScheduler = () => {
   );
 
   useEffect(() => {
-    initializeState();
     return () => {
       if (animationTimeoutRef.current) {
         clearTimeout(animationTimeoutRef.current);
@@ -229,7 +228,7 @@ export const GoroutineScheduler = () => {
         clearTimeout(stepTimeoutRef.current);
       }
     };
-  }, [initializeState]);
+  }, []);
 
   useEffect(() => {
     if (!isRunning) return;

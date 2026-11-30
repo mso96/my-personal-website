@@ -15,17 +15,12 @@ export function CodeExpandModal({
 }: CodeExpandModalProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(code);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
@@ -56,7 +51,6 @@ export function CodeExpandModal({
       </button>
 
       {isOpen &&
-        mounted &&
         createPortal(
           <div
             className="fixed inset-0 z-[99999] flex items-center justify-center p-4 animate-in fade-in duration-200"

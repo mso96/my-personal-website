@@ -94,7 +94,6 @@ export const UnbufferedChannelDemo = () => {
   useEffect(() => {
     if (!isReceiving || isSending) return;
 
-    setIsTimingOut(true);
     const timeoutId = setTimeout(() => {
       setIsReceiving(false);
       setIsBlocked(false);
