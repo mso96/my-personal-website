@@ -2,7 +2,7 @@
 
 Personal website for **Sefa Oruc**, a London-based Marketing Engineer and founder of [Wubbie Studio](https://wubbiestudio.com/).
 
-The site includes an about page, digital garden, gallery, tech gear page, side projects, and a curated list of favorite websites and resources.
+The site includes an about page, work history, events, digital garden, gallery, tech gear page, side projects, and a curated list of favorite websites and resources.
 
 ## Stack
 
@@ -16,12 +16,20 @@ The site includes an about page, digital garden, gallery, tech gear page, side p
 ## Pages
 
 - `/` - About Sefa, Wubbie Studio, Londonmaxxing, socials, and contact
-- `/blog` - Digital garden / thoughts
+- `/work` - Work history and Wubbie Studio contact links
+- `/events` - Events hosted, organised, and supported
+- `/events/[event]` - Individual event pages
+- `/blog` - Digital garden
+- `/blog/[slug]` - Individual posts
+- `/thoughts` - Redirects to `/resources`
 - `/gallery` - Personal photo gallery
 - `/tech-gear` - Tech gear list with hover previews
 - `/resources` - Favorite websites and resources
 - `/side-projects` - Side project index
 - `/side-projects/company-radar` - Company Radar project page
+- `/side-projects/esp32-codex-agent-device` - ESP32 Codex Agent Device project page
+- `/side-projects/the-morning-post` - The Morning Post project page
+- `/side-projects/data-center-atlas` - Data Center Atlas project page
 
 ## Running Locally
 
