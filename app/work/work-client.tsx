@@ -5,22 +5,31 @@ import { WavySeparator } from "@/components/shared/wavy-separator";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import IconKizzle from "@/components/shared/icons/kizzle";
-import { KizzleCTAButton } from "@/components/kizzle-cta-button";
 
 const workExperiences = [
   {
-    company: "Kizzle Studio",
-    role: "Founder",
-    period: "2025 — Present",
-    isKizzle: true,
-description:
-      "Building Kizzle Studio, an e-commerce development studio specializing in Shopify and Ikas platforms. We solve complex commerce challenges and build the technical infrastructure that powers exceptional commerce experiences.",
+    company: "Wubbie Studio",
+    role: "Marketing Engineer & Founder",
+    period: "Present",
+    description: (
+      <>
+        I run{" "}
+        <a
+          href="https://wubbiestudio.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="opacity-80 hover:opacity-100 transition-opacity underline decoration-foreground/30 underline-offset-2"
+        >
+          Wubbie Studio
+        </a>{" "}
+        from London, working with startups on marketing, growth, and digital
+        experiences.
+      </>
+    ),
     achievements: [
-      "Building custom Shopify and Ikas theme development solutions.",
-      "Developing corporate invoicing workflows and AI-powered analytics tools.",
-      "Creating custom integrations and app development for e-commerce platforms.",
-      "Providing technical partnership for ambitious commerce brands.",
+      "Marketing and growth systems.",
+      "Digital experiences.",
+      "Community and internet culture projects.",
     ],
   },
   {
@@ -102,10 +111,7 @@ export function WorkClient() {
             className="py-8 border-b border-foreground/10 last:border-0"
           >
             <header className="mb-6">
-              <h2 className="font-medium text-xl mb-2 tracking-tight flex items-center gap-2">
-                {"isKizzle" in experience && experience.isKizzle && (
-                  <IconKizzle size={20} />
-                )}
+              <h2 className="font-medium text-xl mb-2 tracking-tight">
                 {experience.company}
               </h2>
               <div className="flex items-center gap-2 text-[13px] opacity-50 tracking-tight">
@@ -141,22 +147,29 @@ export function WorkClient() {
       >
         <header className="mb-6">
           <h2 className="font-medium text-xl mb-2 tracking-tight">
-            Work With Kizzle Studio
+            Work With Wubbie Studio
           </h2>
         </header>
 
         <p className="text-[15px] leading-relaxed opacity-80 mb-6">
-          Looking to build or scale your e-commerce business? At Kizzle Studio,
-          we specialize in Shopify and Ikas development, building custom
-          solutions from corporate invoicing workflows to AI-powered analytics.
+          Building or growing a startup? At Wubbie Studio, we work with startups
+          on marketing, growth, and digital experiences.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3">
-          <KizzleCTAButton
-            text="Kizzle Studio"
-            href="https://kizzle.studio"
-            className="w-full sm:w-auto justify-center sm:justify-start"
-          />
+          <Button
+            asChild
+            variant="default"
+            className="w-full sm:w-auto justify-center sm:justify-start h-[52px] px-5 tracking-[-0.1px]"
+          >
+            <Link
+              href="https://wubbiestudio.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Wubbie Studio
+            </Link>
+          </Button>
           <Button
             asChild
             variant="default"

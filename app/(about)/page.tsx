@@ -1,6 +1,6 @@
 import Container from "@/components/shared/container";
 import Social from "@/components/social";
-import { KizzleCTA } from "@/components/kizzle-cta";
+import { ContactCTA } from "@/components/contact-cta";
 import { SoundCloudEmbed } from "@/components/soundcloud-embed";
 import Link from "next/link";
 import Script from "next/script";
@@ -183,7 +183,7 @@ export default function About() {
           I, Charlie, Sarah Drinkwater, Ash and Ese.
         </figcaption>
       </figure>
-      <KizzleCTA />
+      <ContactCTA />
       <Social />
       <SoundCloudEmbed />
       <Script
