@@ -30,6 +30,7 @@ The site includes an about page, work history, events, digital garden, gallery, 
 - `/side-projects/esp32-codex-agent-device` - ESP32 Codex Agent Device project page
 - `/side-projects/the-morning-post` - The Morning Post project page
 - `/side-projects/data-center-atlas` - Data Center Atlas project page
+- `/side-projects/earsight` - Earsight project page
 
 ## Running Locally
 
