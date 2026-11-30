@@ -1,6 +1,6 @@
 {
-  "author": "Onurhan Demir",
-  "description": "Onurhan Demir - Software Developer",
+  "author": "Sefa Oruc",
+  "description": "sefaoruc.com - personal website of Sefa Oruc, London-based Marketing Engineer and founder of Wubbie Studio",
   "name": "my-website",
   "version": "0.3.0",
   "private": true,
@@ -11,7 +11,7 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",
@@ -38,7 +38,7 @@
     "@types/react-dom": "^19.2.3",
     "autoprefixer": "^10.4.22",
     "eslint": "^9.39.1",
-    "eslint-config-next": "15.5.3",
+    "eslint-config-next": "16.0.10",
     "postcss": "^8.5.6",
     "react-dom": "^19.2.1",
     "tailwind-merge": "^3.4.0",

@@ -1,4 +1,5 @@
 import Container from "@/components/shared/container";
+import { DataCenterAtlasCover } from "@/components/data-center-atlas-cover";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -118,6 +119,54 @@ export default function SideProjectsPage() {
             <p className="mt-2 text-sm leading-relaxed opacity-65">
               A fake British news channel that turns any website into a short,
               deeply serious AI television report.
+            </p>
+            <p className="mt-3 text-xs opacity-40">View project →</p>
+          </div>
+        </Link>
+
+        <Link
+          href="/side-projects/data-center-atlas"
+          className="group overflow-hidden rounded-lg border border-foreground/10 bg-background transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-[0_14px_38px_rgba(0,0,0,0.07)]"
+        >
+          <div className="aspect-[1.91/1] overflow-hidden border-b border-foreground/10 bg-foreground/[0.035]">
+            <DataCenterAtlasCover />
+          </div>
+          <div className="p-4">
+            <p className="mb-2 text-xs uppercase tracking-[0.16em] opacity-35">
+              map experiment
+            </p>
+            <h2 className="text-[15px] font-medium tracking-tight">
+              Data Center Atlas
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed opacity-65">
+              A black facility explorer with a MapLibre globe, search, and
+              filters across 6,086 mapped data centers.
+            </p>
+            <p className="mt-3 text-xs opacity-40">View project →</p>
+          </div>
+        </Link>
+
+        <Link
+          href="/side-projects/earsight"
+          className="group overflow-hidden rounded-lg border border-foreground/10 bg-background transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-[0_14px_38px_rgba(0,0,0,0.07)]"
+        >
+          <div className="aspect-[1.91/1] overflow-hidden border-b border-foreground/10 bg-foreground/[0.035]">
+            <img
+              src="/side-projects/earsight-2.jpg"
+              alt="Earsight device in a purple case with its screen showing Ask"
+              className="h-full w-full object-cover object-[center_41%] transition duration-500 group-hover:scale-[1.025]"
+            />
+          </div>
+          <div className="p-4">
+            <p className="mb-2 text-xs uppercase tracking-[0.16em] opacity-35">
+              open-source wearable
+            </p>
+            <h2 className="text-[15px] font-medium tracking-tight">
+              Earsight
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed opacity-65">
+              An open-source wearable that reads the world out loud for blind
+              people.
             </p>
             <p className="mt-3 text-xs opacity-40">View project →</p>
           </div>

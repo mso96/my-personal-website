@@ -21,6 +21,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/gallery", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/events", priority: 0.85, changeFrequency: "weekly" as const },
     {
+      path: "/events/side-project-after-hours",
+      priority: 0.75,
+      changeFrequency: "monthly" as const,
+    },
+    {
       path: "/events/coworking-session-vol-5",
       priority: 0.75,
       changeFrequency: "monthly" as const,
@@ -80,6 +85,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       path: "/side-projects/the-morning-post",
+      priority: 0.75,
+      changeFrequency: "monthly" as const,
+    },
+    {
+      path: "/side-projects/data-center-atlas",
+      priority: 0.75,
+      changeFrequency: "monthly" as const,
+    },
+    {
+      path: "/side-projects/earsight",
       priority: 0.75,
       changeFrequency: "monthly" as const,
     },

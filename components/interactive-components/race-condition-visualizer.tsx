@@ -349,7 +349,10 @@ ExplanationPanel.displayName = 'ExplanationPanel';
 
 export const RaceConditionVisualizer = () => {
   const [sharedState, setSharedState] = useState(0);
-  const [goroutines, setGoroutines] = useState<Goroutine[]>([]);
+  const [goroutines, setGoroutines] = useState<Goroutine[]>([
+    { id: 'g1', value: 0, status: 'idle', operation: 'increment' },
+    { id: 'g2', value: 0, status: 'idle', operation: 'decrement' }
+  ]);
   const [isRunning, setIsRunning] = useState(false);
   const [history, setHistory] = useState<{ value: number; description: string }[]>([]);
   const [currentStep, setCurrentStep] = useState<Step | null>(null);
@@ -524,10 +527,6 @@ export const RaceConditionVisualizer = () => {
     
     setAutoPlaying(false);
   }, [autoPlaying, totalSteps, applyStep]);
-
-  useEffect(() => {
-    initializeGoroutines();
-  }, [initializeGoroutines]);
 
   return (
     <ErrorBoundary>

@@ -5,19 +5,19 @@ import { WorkClient } from "./work-client";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Sefa Oruc's professional experience and work history. Founder of Kizzle Studio, former Software Developer at Insider, Frontend Engineer at Utilify. Building e-commerce solutions and web applications.",
+    "Work history of Sefa Oruc, a London-based Marketing Engineer and founder of Wubbie Studio, working with startups on marketing, growth, and digital experiences.",
   keywords: [
     "Sefa Oruc Work",
     "Sefa Oruc Experience",
     "Sefa Oruc Career",
-    "Kizzle Studio",
-    "Software Developer Turkey",
-    "Full Stack Developer Experience",
+    "Wubbie Studio",
+    "Marketing Engineer London",
+    "Growth Marketing",
   ],
   openGraph: {
     title: "Work | Sefa Oruc",
     description:
-      "Sefa Oruc's professional experience and work history. Founder of Kizzle Studio, specializing in e-commerce and full-stack development.",
+      "Work history of Sefa Oruc, a London-based Marketing Engineer and founder of Wubbie Studio, working with startups on marketing, growth, and digital experiences.",
     url: "https://sefaoruc.com/work",
     images: [
       {
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Work | Sefa Oruc",
     description:
-      "Sefa Oruc's professional experience and work history.",
+      "Work history of Sefa Oruc, a London-based Marketing Engineer and founder of Wubbie Studio.",
     images: ["/social/sefa-oruc-og.png"],
   },
   alternates: {
