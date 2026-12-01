@@ -11,35 +11,35 @@ export const metadata: Metadata = {
 const gear = [
   {
     name: "Apple iPhone 14 Pro",
-    image: "/tech-gear/apple-iphone-14-pro.svg",
+    image: "/tech-gear/apple-iphone-14-pro.jpg",
   },
   {
     name: "MacBook Pro Max",
-    image: "/tech-gear/macbook-pro-max.svg",
+    image: "/tech-gear/macbook-pro-max.jpg",
   },
   {
     name: "DJI Osmo Pocket 3",
-    image: "/tech-gear/dji-osmo-pocket-3.png",
+    image: "/tech-gear/dji-osmo-pocket-3.jpg",
   },
   {
     name: "DJI Mini 4 Pro Drone",
-    image: "/tech-gear/dji-mini-4-pro-drone.svg",
+    image: "/tech-gear/dji-mini-4-pro-drone.jpg",
   },
   {
     name: "Sony Handycam HDR-SR7",
-    image: "/tech-gear/sony-handycam-hdr-sr7.svg",
+    image: "/tech-gear/sony-handycam-hdr-sr7.jpg",
   },
   {
     name: "Arrma QUAKE 223S",
-    image: "/tech-gear/arrma-quake-223s.svg",
+    image: "/tech-gear/arrma-quake-223s.jpg",
   },
   {
     name: "Fujifilm X-T50",
-    image: "/tech-gear/fujifilm-x-t50.png",
+    image: "/tech-gear/fujifilm-x-t50.jpg",
   },
   {
     name: "Anker Power Bank 165W",
-    image: "/tech-gear/anker-power-bank-165w.png",
+    image: "/tech-gear/anker-power-bank-165w.jpg",
   },
   {
     name: "Bambu Lab P2S Combo",
