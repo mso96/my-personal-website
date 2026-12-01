@@ -1,5 +1,4 @@
 import Container from "@/components/shared/container";
-import { DataCenterAtlasCover } from "@/components/data-center-atlas-cover";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -129,7 +128,11 @@ export default function SideProjectsPage() {
           className="group overflow-hidden rounded-lg border border-foreground/10 bg-background transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-[0_14px_38px_rgba(0,0,0,0.07)]"
         >
           <div className="aspect-[1.91/1] overflow-hidden border-b border-foreground/10 bg-foreground/[0.035]">
-            <DataCenterAtlasCover />
+            <img
+              src="/side-projects/data-center-atlas.jpg"
+              alt="Data Center Atlas map of UK data centers"
+              className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.025]"
+            />
           </div>
           <div className="p-4">
             <p className="mb-2 text-xs uppercase tracking-[0.16em] opacity-35">
@@ -139,10 +142,12 @@ export default function SideProjectsPage() {
               Data Center Atlas
             </h2>
             <p className="mt-2 text-sm leading-relaxed opacity-65">
-              A black facility explorer with a MapLibre globe, search, and
-              filters across 6,086 mapped data centers.
+              A map of data centers, focused on the UK, built from official
+              operator sources.
             </p>
-            <p className="mt-3 text-xs opacity-40">View project →</p>
+            <p className="mt-3 text-xs opacity-40">
+              data-center-atlas.sefa9620.workers.dev
+            </p>
           </div>
         </Link>
 

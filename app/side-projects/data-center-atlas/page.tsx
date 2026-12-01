@@ -1,5 +1,4 @@
 import Container from "@/components/shared/container";
-import { DataCenterAtlasCover } from "@/components/data-center-atlas-cover";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -8,18 +7,18 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Data Center Atlas",
   description:
-    "A black facility explorer for 6,086 mapped data centers, with a MapLibre globe, clusters, search, and filters.",
+    "A map of data centers, focused on the UK, built from official operator sources.",
   openGraph: {
     title: "Data Center Atlas | Sefa Oruc",
     description:
-      "A black facility explorer for 6,086 mapped data centers, with a MapLibre globe, clusters, search, and filters.",
+      "A map of data centers, focused on the UK, built from official operator sources.",
     url: "https://sefaoruc.com/side-projects/data-center-atlas",
     images: [
       {
-        url: "/social/sefa-oruc-og.png",
-        width: 1200,
-        height: 630,
-        alt: "Sefa Oruc",
+        url: "/side-projects/data-center-atlas.jpg",
+        width: 2160,
+        height: 1350,
+        alt: "Data Center Atlas map of UK data centers",
       },
     ],
   },
@@ -27,8 +26,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Data Center Atlas | Sefa Oruc",
     description:
-      "A black facility explorer for 6,086 mapped data centers, with a MapLibre globe, clusters, search, and filters.",
-    images: ["/social/sefa-oruc-og.png"],
+      "A map of data centers, focused on the UK, built from official operator sources.",
+    images: ["/side-projects/data-center-atlas.jpg"],
   },
   alternates: {
     canonical: "https://sefaoruc.com/side-projects/data-center-atlas",
@@ -61,21 +60,39 @@ export default function DataCenterAtlasPage() {
           Data Center Atlas
         </h1>
         <p className="mt-4 text-[15px] leading-relaxed opacity-70">
-          A black facility explorer for mapped data centers.
+          A map of data centers, focused on the UK, built from official operator
+          sources.
         </p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <a
+            href="https://data-center-atlas.sefa9620.workers.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex rounded-md border border-foreground/15 px-3 py-2 text-sm transition hover:border-foreground/25 hover:bg-foreground/[0.04]"
+          >
+            Visit Data Center Atlas
+          </a>
+          <a
+            href="https://github.com/mso96/data-center-atlas"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex rounded-md border border-foreground/15 px-3 py-2 text-sm transition hover:border-foreground/25 hover:bg-foreground/[0.04]"
+          >
+            GitHub
+          </a>
+        </div>
       </header>
 
       <div className="mb-10 aspect-[16/10] overflow-hidden rounded-lg border border-foreground/10">
-        <DataCenterAtlasCover />
+        <img
+          src="/side-projects/data-center-atlas.jpg"
+          alt="Data Center Atlas map of UK data centers"
+          className="block h-full w-full object-cover"
+        />
       </div>
 
       <div className="max-w-2xl space-y-9">
         <section className="space-y-5 text-[15px] leading-relaxed opacity-80">
-          <p>
-            Data Center Atlas puts data center facilities on a dark, searchable
-            globe. The public explorer covers 6,086 mapped Ringmast4r
-            facilities.
-          </p>
           <p>
             The map uses OpenFreeMap Dark and MapLibre for the globe and
             clusters. The selected facility stays in sync with the URL, and
