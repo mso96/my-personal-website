@@ -41,6 +41,10 @@ const gear = [
     name: "Anker Power Bank 165W",
     image: "/tech-gear/anker-power-bank-165w.png",
   },
+  {
+    name: "Bambu Lab P2S Combo",
+    image: "/tech-gear/bambu-lab-p2s-combo.jpg",
+  },
 ] as const;
 
 export default function TechGearPage() {
