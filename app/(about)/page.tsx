@@ -141,7 +141,16 @@ export default function About() {
           >
             Twitter
           </Link>
-          .
+          . I also run{" "}
+          <Link
+            href="https://chat.whatsapp.com/GGiTNTrPmKoJVik8eoUHCR?mode=gi_t"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium underline decoration-foreground/20 underline-offset-4 transition hover:decoration-foreground/60"
+          >
+            Solo Builders London
+          </Link>
+          , a community of 130 London-based solo founders. Come join us.
         </>,
         <>
           I like moving from spark to shipped quickly: testing ideas, learning
