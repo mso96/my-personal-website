@@ -190,7 +190,7 @@ export const AvailabilityBadge = memo(function AvailabilityBadge({
             Let&apos;s connect
           </Link>
           <Link
-            href="mailto:sefa@wubbiestudio.com"
+            href="mailto:sefa9620@gmail.com"
             className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md border border-foreground/10 bg-background px-3 text-xs font-medium tracking-tight transition-all hover:bg-foreground/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20"
           >
             <Mail size={14} aria-hidden="true" />
