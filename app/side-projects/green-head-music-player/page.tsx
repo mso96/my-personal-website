@@ -9,6 +9,8 @@ const title = "A Retro Music Player I Built with an ESP32 and a 3D Printer";
 const description =
   "Green Head: a 3D-printed head that brings back the green Windows Media Player skins of the 2000s, with an ESP32-S3 AMOLED screen in the face and six speakers in the ears.";
 const media = "/side-projects/green-head";
+const ogAlt =
+  "The green head music player held in a hand in front of a green hill and blue sky, with a playlist on the screen in its forehead, speakers in its ears and four yellow folders beside it";
 
 export const metadata: Metadata = {
   title,
@@ -19,10 +21,10 @@ export const metadata: Metadata = {
     url: "https://sefaoruc.com/side-projects/green-head-music-player",
     images: [
       {
-        url: `${media}/green-head-finished.jpg`,
-        width: 803,
-        height: 1191,
-        alt: "The finished green head held in a hand, with the music player on the screen in its forehead",
+        url: `${media}/green-head-og.jpg`,
+        width: 1200,
+        height: 630,
+        alt: ogAlt,
       },
     ],
   },
@@ -30,7 +32,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${title} | Sefa Oruc`,
     description,
-    images: [`${media}/green-head-finished.jpg`],
+    images: [
+      { url: `${media}/green-head-og.jpg`, width: 1200, height: 630, alt: ogAlt },
+    ],
   },
   alternates: {
     canonical: "https://sefaoruc.com/side-projects/green-head-music-player",
@@ -54,16 +58,6 @@ const parts = [
     "Filler primer, airbrush, acrylic paint (white base + green), sandpaper (240 → 800)",
   ],
   ["Closing", "3 mm magnets (the head opens in two halves)"],
-] as const;
-
-const specs = [
-  "Size 170 × 141 × 149 mm, wall thickness 2.5 mm",
-  "A front half (face) and a back half (back of the head and ears)",
-  "Screen pocket for the 45.2 × 37.6 mm board, with a 0.8 mm retaining lip at the front",
-  "4 button holes on the forehead and 2 beside the ears (12.4 mm)",
-  "Six 23 mm speaker holes with seats in the ears",
-  "4 magnet pockets (6 × 3 mm) and an alignment lip",
-  "An opening under the neck for USB/jack, plus a cable notch at the back",
 ] as const;
 
 const wiring = [
@@ -182,11 +176,13 @@ function Video({
   caption,
   portrait = false,
   className = "",
+  videoClassName = "",
 }: {
   name: string;
   caption: ReactNode;
   portrait?: boolean;
   className?: string;
+  videoClassName?: string;
 }) {
   return (
     <figure
@@ -199,7 +195,7 @@ function Video({
         poster={`${media}/${name}-poster.jpg`}
         className={`block w-full bg-black ${
           portrait ? "aspect-[9/16]" : "aspect-video"
-        }`}
+        } ${videoClassName}`}
       >
         <source src={`${media}/${name}.mp4`} type="video/mp4" />
       </video>
@@ -232,6 +228,29 @@ export default function GreenHeadMusicPlayerPage() {
         </p>
       </header>
 
+      <div className="mb-10 max-w-2xl space-y-6">
+        <Prose>
+          <p>
+            When I was a kid, Windows Media Player skins were so much fun. I
+            wanted one as a real object on my desk, so I built one.
+          </p>
+        </Prose>
+        <Figure
+          src="wmp-skin-inspiration.jpg"
+          alt="A green Windows Media Player skin shaped like a head, with a visualizer screen in its forehead and a speaker grille on each side, on a green hill and blue sky background"
+          caption={
+            <>
+              The 2000s Windows Media Player skin that inspired it.
+              <span className="mt-0.5 block opacity-80">
+                Skin and background © Microsoft.
+              </span>
+            </>
+          }
+          imgClassName="block h-auto w-full"
+          className="mx-auto w-full max-w-[17rem]"
+        />
+      </div>
+
       <figure className="mb-10 overflow-hidden rounded-lg border border-foreground/10 bg-foreground/[0.035]">
         <img
           src={`${media}/green-head-finished.jpg`}
@@ -254,6 +273,9 @@ export default function GreenHeadMusicPlayerPage() {
           </Prose>
           <Video
             name="green-head-demo"
+            portrait
+            className="mx-auto w-full max-w-[min(17rem,45vh)]"
+            videoClassName="mx-auto max-h-[80vh]"
             caption="The finished head on my desk, playing music. This video has sound."
           />
         </Section>
@@ -311,17 +333,6 @@ export default function GreenHeadMusicPlayerPage() {
             alt="Four renders of the final head model: front-top, side with ear speakers, inside of the front half, and the flat base"
             caption="The final model: flush screen pocket in the forehead, speaker holes in the ears, flat base and the inside of the front half with magnet pockets."
           />
-
-          <div className="rounded-lg border border-foreground/10 p-5 sm:p-6">
-            <p className="mb-3 text-xs uppercase tracking-[0.16em] opacity-40">
-              Specs of the final model
-            </p>
-            <ul className="space-y-1.5 text-sm leading-relaxed opacity-75">
-              {specs.map((spec) => (
-                <li key={spec}>{spec}</li>
-              ))}
-            </ul>
-          </div>
 
           <div className="space-y-3">
             <div className="hidden overflow-hidden rounded-lg border border-foreground/10 bg-[#17181a] sm:block">
