@@ -186,11 +186,13 @@ function Video({
   caption,
   portrait = false,
   className = "",
+  videoClassName = "",
 }: {
   name: string;
   caption: ReactNode;
   portrait?: boolean;
   className?: string;
+  videoClassName?: string;
 }) {
   return (
     <figure
@@ -203,7 +205,7 @@ function Video({
         poster={`${media}/${name}-poster.jpg`}
         className={`block w-full bg-black ${
           portrait ? "aspect-[9/16]" : "aspect-video"
-        }`}
+        } ${videoClassName}`}
       >
         <source src={`${media}/${name}.mp4`} type="video/mp4" />
       </video>
@@ -281,6 +283,9 @@ export default function GreenHeadMusicPlayerPage() {
           </Prose>
           <Video
             name="green-head-demo"
+            portrait
+            className="mx-auto w-full max-w-[min(17rem,45vh)]"
+            videoClassName="mx-auto max-h-[80vh]"
             caption="The finished head on my desk, playing music. This video has sound."
           />
         </Section>
