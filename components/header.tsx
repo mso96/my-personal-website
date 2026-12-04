@@ -1,12 +1,11 @@
 "use client";
 
-import { memo, useMemo, useState } from "react";
+import { memo, useMemo } from "react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Container from "./shared/container";
 import { AvailabilityBadge } from "./availability-badge";
-import { AvailabilityDialog } from "./availability-dialog";
 import { appConfig } from "@/lib/config";
 
 const NAV_ITEMS = [
@@ -21,7 +20,6 @@ const NAV_ITEMS = [
 
 export const Header = memo(function Header() {
   const pathname = usePathname();
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const navLinks = useMemo(
     () =>
@@ -61,16 +59,10 @@ export const Header = memo(function Header() {
                 </span>
               </div>
               {appConfig.availability.enabled && (
-                <AvailabilityBadge onClick={() => setIsDialogOpen(true)} />
+                <AvailabilityBadge />
               )}
             </div>
           </div>
-          {appConfig.availability.enabled && (
-            <AvailabilityDialog
-              open={isDialogOpen}
-              onOpenChange={setIsDialogOpen}
-            />
-          )}
 
           <div className="mt-9 w-full tracking-tight sm:mt-6">
             <div className="grid w-full grid-cols-4 items-start gap-x-2 gap-y-2 sm:inline-flex sm:w-auto sm:items-center sm:gap-1">

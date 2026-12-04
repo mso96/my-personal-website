@@ -46,7 +46,6 @@ export interface TableOfContentsProps {
 
 export interface AvailabilityBadgeProps {
   className?: string;
-  onClick?: () => void;
 }
 
 export interface AvailabilityDialogProps {
