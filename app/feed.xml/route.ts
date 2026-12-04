@@ -59,8 +59,8 @@ export async function GET() {
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml" />
-    <managingEditor>sefa@wubbiestudio.com (Sefa Oruc)</managingEditor>
-    <webMaster>sefa@wubbiestudio.com (Sefa Oruc)</webMaster>
+    <managingEditor>sefa9620@gmail.com (Sefa Oruc)</managingEditor>
+    <webMaster>sefa9620@gmail.com (Sefa Oruc)</webMaster>
     <copyright>Copyright ${new Date().getFullYear()} Sefa Oruc</copyright>
     <image>
       <url>${baseUrl}/social/sefa-oruc-og.png</url>

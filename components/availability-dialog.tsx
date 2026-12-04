@@ -94,7 +94,7 @@ export function AvailabilityDialog({
                 className="w-full justify-center gap-2 h-[52px] px-5 tracking-[-0.1px]"
               >
                 <Link
-                  href="mailto:sefa@wubbiestudio.com"
+                  href="mailto:sefa9620@gmail.com"
                   className="flex items-center gap-2"
                 >
                   <Mail size={18} />
