@@ -254,14 +254,7 @@ export default function GreenHeadMusicPlayerPage() {
         <Figure
           src="wmp-skin-inspiration.jpg"
           alt="A green Windows Media Player skin shaped like a head, with a visualizer screen in its forehead and a speaker grille on each side, on a green hill and blue sky background"
-          caption={
-            <>
-              The 2000s Windows Media Player skin that inspired it.
-              <span className="mt-0.5 block opacity-80">
-                Skin and background © Microsoft.
-              </span>
-            </>
-          }
+          caption="The 2000s Windows Media Player skin that inspired it."
           width={415}
           height={739}
           imgClassName="block h-auto w-full object-contain md:h-[30rem]"
