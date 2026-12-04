@@ -95,9 +95,9 @@ export default function SideProjectsPage() {
         >
           <div className="aspect-[1.91/1] overflow-hidden border-b border-foreground/10 bg-foreground/[0.035]">
             <img
-              src="/side-projects/green-head/green-head-finished.jpg"
-              alt="Green Head music player with the player screen in its forehead and speakers in its ears"
-              className="h-full w-full object-cover object-[center_22%] transition duration-500 group-hover:scale-[1.025]"
+              src="/side-projects/green-head/green-head-cover.jpg"
+              alt="Green Head music player held in a hand in front of a green hill and blue sky, with the player screen in its forehead, speakers in its ears and four yellow folders beside it"
+              className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.025]"
             />
           </div>
           <div className="p-4">

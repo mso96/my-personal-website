@@ -9,6 +9,8 @@ const title = "A Retro Music Player I Built with an ESP32 and a 3D Printer";
 const description =
   "Green Head: a 3D-printed head that brings back the green Windows Media Player skins of the 2000s, with an ESP32-S3 AMOLED screen in the face and six speakers in the ears.";
 const media = "/side-projects/green-head";
+const ogAlt =
+  "The green head music player held in a hand in front of a green hill and blue sky, with a playlist on the screen in its forehead, speakers in its ears and four yellow folders beside it";
 
 export const metadata: Metadata = {
   title,
@@ -19,10 +21,10 @@ export const metadata: Metadata = {
     url: "https://sefaoruc.com/side-projects/green-head-music-player",
     images: [
       {
-        url: `${media}/green-head-finished.jpg`,
-        width: 803,
-        height: 1191,
-        alt: "The finished green head held in a hand, with the music player on the screen in its forehead",
+        url: `${media}/green-head-og.jpg`,
+        width: 1200,
+        height: 630,
+        alt: ogAlt,
       },
     ],
   },
@@ -30,7 +32,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${title} | Sefa Oruc`,
     description,
-    images: [`${media}/green-head-finished.jpg`],
+    images: [
+      { url: `${media}/green-head-og.jpg`, width: 1200, height: 630, alt: ogAlt },
+    ],
   },
   alternates: {
     canonical: "https://sefaoruc.com/side-projects/green-head-music-player",
