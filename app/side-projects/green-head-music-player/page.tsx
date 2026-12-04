@@ -152,18 +152,31 @@ function Figure({
   caption,
   imgClassName = "block h-auto w-full",
   className = "",
+  width,
+  height,
+  loading = "lazy",
 }: {
   src: string;
   alt: string;
   caption: ReactNode;
   imgClassName?: string;
   className?: string;
+  width?: number;
+  height?: number;
+  loading?: "lazy" | "eager";
 }) {
   return (
     <figure
       className={`overflow-hidden rounded-lg border border-foreground/10 bg-foreground/[0.035] ${className}`}
     >
-      <img src={`${media}/${src}`} alt={alt} loading="lazy" className={imgClassName} />
+      <img
+        src={`${media}/${src}`}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={loading}
+        className={imgClassName}
+      />
       <figcaption className="border-t border-foreground/10 bg-background px-3 py-2 text-xs leading-relaxed opacity-55">
         {caption}
       </figcaption>
@@ -228,36 +241,36 @@ export default function GreenHeadMusicPlayerPage() {
         </p>
       </header>
 
-      <div className="mb-10 max-w-2xl space-y-6">
+      <div className="mb-6 max-w-2xl">
         <Prose>
           <p>
             When I was a kid, Windows Media Player skins were so much fun. I
             wanted one as a real object on my desk, so I built one.
           </p>
         </Prose>
+      </div>
+
+      <div className="mb-10 flex flex-col items-center gap-4 md:flex-row md:items-start md:justify-center md:gap-5">
         <Figure
           src="wmp-skin-inspiration.jpg"
           alt="A green Windows Media Player skin shaped like a head, with a visualizer screen in its forehead and a speaker grille on each side, on a green hill and blue sky background"
-          caption={
-            <>
-              The 2000s Windows Media Player skin that inspired it.
-              <span className="mt-0.5 block opacity-80">
-                Skin and background © Microsoft.
-              </span>
-            </>
-          }
-          imgClassName="block h-auto w-full"
-          className="mx-auto w-full max-w-[17rem]"
+          caption="The 2000s Windows Media Player skin that inspired it."
+          width={415}
+          height={739}
+          imgClassName="block h-auto w-full object-contain md:h-[30rem]"
+          className="w-full max-w-[17rem] md:w-[16.85rem] md:max-w-none md:shrink-0"
+        />
+        <Figure
+          src="green-head-finished.jpg"
+          alt="The finished green head held in a hand: the music player and a playlist on the screen in its forehead, yellow button caps on top and three speakers in each ear"
+          caption="What I built."
+          width={803}
+          height={1191}
+          loading="eager"
+          imgClassName="block h-auto w-full object-contain md:h-[30rem]"
+          className="w-full max-w-[20rem] md:w-[20.23rem] md:max-w-none md:shrink-0"
         />
       </div>
-
-      <figure className="mb-10 overflow-hidden rounded-lg border border-foreground/10 bg-foreground/[0.035]">
-        <img
-          src={`${media}/green-head-finished.jpg`}
-          alt="The finished green head held in a hand: the music player and a playlist on the screen in its forehead, yellow button caps on top and three speakers in each ear"
-          className="mx-auto block max-h-[36rem] w-auto"
-        />
-      </figure>
 
       <div className="max-w-2xl space-y-12">
         <Section title="The idea">
