@@ -27,6 +27,12 @@ Source code: https://github.com/mso96/company-radar
 
 Company Radar is an open-source side project for tracking newly registered UK companies, market signals, SIC codes, and lightweight email alerts.
 
+### Green Head
+
+URL: https://sefaoruc.com/side-projects/green-head-music-player
+
+Green Head is a 3D-printed retro music player in the shape of a green head that brings back the green Windows Media Player skins of the 2000s. It uses an ESP32-S3 AMOLED touchscreen in the face, a MAX98357A amplifier and six speakers in the ears.
+
 ## External Links
 
 - Wubbie Studio: https://wubbiestudio.com/
