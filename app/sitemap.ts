@@ -74,6 +74,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/resources", priority: 0.8, changeFrequency: "weekly" as const },
     { path: "/side-projects", priority: 0.8, changeFrequency: "monthly" as const },
     {
+      path: "/side-projects/green-head-music-player",
+      priority: 0.75,
+      changeFrequency: "monthly" as const,
+    },
+    {
       path: "/side-projects/company-radar",
       priority: 0.75,
       changeFrequency: "monthly" as const,

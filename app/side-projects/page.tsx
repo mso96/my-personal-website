@@ -90,6 +90,33 @@ export default function SideProjectsPage() {
         </a>
 
         <Link
+          href="/side-projects/green-head-music-player"
+          className="group overflow-hidden rounded-lg border border-foreground/10 bg-background transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-[0_14px_38px_rgba(0,0,0,0.07)]"
+        >
+          <div className="aspect-[1.91/1] overflow-hidden border-b border-foreground/10 bg-foreground/[0.035]">
+            <img
+              src="/side-projects/green-head/green-head-finished.jpg"
+              alt="Green Head music player with the player screen in its forehead and speakers in its ears"
+              className="h-full w-full object-cover object-[center_22%] transition duration-500 group-hover:scale-[1.025]"
+            />
+          </div>
+          <div className="p-4">
+            <p className="mb-2 text-xs uppercase tracking-[0.16em] opacity-35">
+              hardware
+            </p>
+            <h2 className="text-[15px] font-medium tracking-tight">
+              Green Head
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed opacity-65">
+              A 3D-printed head that brings back the green Windows Media Player
+              skins of the 2000s, with an AMOLED screen in the face and speakers
+              in the ears.
+            </p>
+            <p className="mt-3 text-xs opacity-40">View project →</p>
+          </div>
+        </Link>
+
+        <Link
           href="/side-projects/company-radar"
           className="group overflow-hidden rounded-lg border border-foreground/10 bg-background transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-[0_14px_38px_rgba(0,0,0,0.07)]"
         >
