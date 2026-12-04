@@ -60,16 +60,6 @@ const parts = [
   ["Closing", "3 mm magnets (the head opens in two halves)"],
 ] as const;
 
-const specs = [
-  "Size 170 × 141 × 149 mm, wall thickness 2.5 mm",
-  "A front half (face) and a back half (back of the head and ears)",
-  "Screen pocket for the 45.2 × 37.6 mm board, with a 0.8 mm retaining lip at the front",
-  "4 button holes on the forehead and 2 beside the ears (12.4 mm)",
-  "Six 23 mm speaker holes with seats in the ears",
-  "4 magnet pockets (6 × 3 mm) and an alignment lip",
-  "An opening under the neck for USB/jack, plus a cable notch at the back",
-] as const;
-
 const wiring = [
   ["Vin", "red", "VBUS (5 V)"],
   ["GND", "brown", "GND"],
@@ -343,17 +333,6 @@ export default function GreenHeadMusicPlayerPage() {
             alt="Four renders of the final head model: front-top, side with ear speakers, inside of the front half, and the flat base"
             caption="The final model: flush screen pocket in the forehead, speaker holes in the ears, flat base and the inside of the front half with magnet pockets."
           />
-
-          <div className="rounded-lg border border-foreground/10 p-5 sm:p-6">
-            <p className="mb-3 text-xs uppercase tracking-[0.16em] opacity-40">
-              Specs of the final model
-            </p>
-            <ul className="space-y-1.5 text-sm leading-relaxed opacity-75">
-              {specs.map((spec) => (
-                <li key={spec}>{spec}</li>
-              ))}
-            </ul>
-          </div>
 
           <div className="space-y-3">
             <div className="hidden overflow-hidden rounded-lg border border-foreground/10 bg-[#17181a] sm:block">
