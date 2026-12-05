@@ -30,8 +30,9 @@ Company Radar is an open-source side project for tracking newly registered UK co
 ### Green Head
 
 URL: https://sefaoruc.com/side-projects/green-head-music-player
+Source code: https://github.com/mso96/green-head
 
-Green Head is a 3D-printed retro music player in the shape of a green head that brings back the green Windows Media Player skins of the 2000s. It uses an ESP32-S3 AMOLED touchscreen in the face, a MAX98357A amplifier and six speakers in the ears.
+Green Head is a 3D-printed retro music player in the shape of a green head that brings back the green Windows Media Player skins of the 2000s. It uses an ESP32-S3 AMOLED touchscreen in the face, a MAX98357A amplifier and six speakers in the ears. The public repository includes the STL files, firmware, drawings, photos, and build notes. Songs are not included.
 
 ## External Links
 
