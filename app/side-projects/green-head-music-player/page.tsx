@@ -41,6 +41,19 @@ export const metadata: Metadata = {
   },
 };
 
+const repoContents = [
+  [
+    "hardware/stl/",
+    "Printable STL files for the front and back shells, button caps, screen cover, and a mini head keychain",
+  ],
+  [
+    "firmware/",
+    "ESP-IDF firmware for the Waveshare ESP32-S3-Touch-AMOLED-1.8 that plays MP3s from flash or a microSD card, plus a speaker tone test",
+  ],
+  ["docs/images/", "Design drawings, screen mockups, and build photos"],
+  ["README", "Build notes"],
+] as const;
+
 const parts = [
   [
     "Brain",
@@ -659,6 +672,36 @@ export default function GreenHeadMusicPlayerPage() {
               design as much as from the slicer settings.
             </li>
           </BulletList>
+        </Section>
+
+        <Section title="Build your own">
+          <Prose>
+            <p>
+              I put the project on GitHub so you can print and build your own.
+              The repo is public and MIT licensed, and Waveshare-derived code
+              stays under its own license file. The songs are not in the repo,
+              because of copyright.
+            </p>
+          </Prose>
+          <ul className="divide-y divide-foreground/10 border-y border-foreground/10">
+            {repoContents.map(([label, value]) => (
+              <li
+                key={label}
+                className="grid gap-1 py-3.5 text-sm leading-relaxed sm:grid-cols-[9.5rem_1fr] sm:gap-3"
+              >
+                <span className="opacity-55">{label}</span>
+                <span className="opacity-75">{value}</span>
+              </li>
+            ))}
+          </ul>
+          <a
+            href="https://github.com/mso96/green-head"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center rounded-md bg-foreground px-3.5 py-2 text-sm font-medium text-background transition-opacity hover:opacity-80"
+          >
+            View source on GitHub ↗
+          </a>
         </Section>
       </div>
     </Container>
