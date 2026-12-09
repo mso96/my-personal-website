@@ -138,7 +138,7 @@ export default function EventsPage() {
       <div className="mb-9">
         <h1 className="mb-3 text-lg font-medium tracking-tight">Events</h1>
         <p className="text-[15px] leading-relaxed opacity-70">
-          Events I&apos;ve hosted, organised, and supported.
+          Events I&apos;ve hosted and organised.
         </p>
       </div>
 
