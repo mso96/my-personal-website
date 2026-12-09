@@ -10,6 +10,7 @@ import {
   type AnimationEvent as ReactAnimationEvent,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ChevronDown, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -26,6 +27,8 @@ const WHAT_I_DO = [
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+const BACKDROP_FADE_MS = 160;
+
 const HINT_STORAGE_KEY = "availability-badge-hint-seen";
 
 const inlineLink =
@@ -35,12 +38,41 @@ export const AvailabilityBadge = memo(function AvailabilityBadge({
   className,
 }: AvailabilityBadgeProps) {
   const [open, setOpen] = useState(false);
+  const [backdropPresent, setBackdropPresent] = useState(false);
+  const [backdropShown, setBackdropShown] = useState(false);
   const [hint, setHint] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
   const titleId = useId();
+
+  // Keep the backdrop mounted through its fade-out. Open starts at opacity 0
+  // for one frame so the CSS transition can run.
+  useEffect(() => {
+    if (open) {
+      setBackdropPresent(true);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) {
+        setBackdropShown(true);
+        return;
+      }
+      const frame = requestAnimationFrame(() => setBackdropShown(true));
+      return () => cancelAnimationFrame(frame);
+    }
+
+    setBackdropShown(false);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setBackdropPresent(false);
+      return;
+    }
+    const timeout = window.setTimeout(
+      () => setBackdropPresent(false),
+      BACKDROP_FADE_MS
+    );
+    return () => window.clearTimeout(timeout);
+  }, [open]);
 
   const close = useCallback((returnFocus: boolean) => {
     setOpen(false);
@@ -117,7 +149,20 @@ export const AvailabilityBadge = memo(function AvailabilityBadge({
   };
 
   return (
-    <div ref={rootRef} className={cn("relative", className)}>
+    <div
+      ref={rootRef}
+      className={cn("relative", backdropPresent && "z-50", className)}
+    >
+      {backdropPresent &&
+        createPortal(
+          <div
+            className="availability-backdrop"
+            data-state={backdropShown ? "open" : "closed"}
+            aria-hidden="true"
+            onPointerDown={() => close(false)}
+          />,
+          document.body
+        )}
       <button
         ref={buttonRef}
         type="button"
@@ -170,12 +215,13 @@ export const AvailabilityBadge = memo(function AvailabilityBadge({
         tabIndex={-1}
         hidden={!open}
         onKeyDown={onPanelKeyDown}
+        data-open={open ? "true" : "false"}
         className={cn(
-          "absolute top-full z-50 mt-2",
+          "availability-panel absolute top-full z-50 mt-2",
           // On mobile, line the panel up with the profile photo so it fits the viewport.
           "-left-[76px] w-[calc(100vw-3rem)] sm:left-0 sm:w-[22rem]",
           "max-h-[min(70vh,32rem)] overflow-y-auto overscroll-contain",
-          "rounded-md border border-foreground/10 bg-background p-4 shadow-sm",
+          "rounded-md border border-foreground/10 bg-background p-4 shadow-[0_12px_40px_rgba(0,0,0,0.08)]",
           "text-left focus-visible:outline-none"
         )}
       >
