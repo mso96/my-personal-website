@@ -302,12 +302,38 @@ body.modal-open .fixed.bottom-8 {
   }
 }
 
+/* One-time nudge on the availability chevron. The class is only added when
+   the visitor has not seen it and does not prefer reduced motion. */
+@keyframes availability-chevron-hint {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(3px);
+  }
+  55% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(1.5px);
+  }
+}
+
+.availability-chevron-hint {
+  animation: availability-chevron-hint 900ms ease-in-out 600ms 1 both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .availability-backdrop {
     transition: none;
   }
 
   .availability-panel[data-open="true"] {
+    animation: none;
+  }
+
+  .availability-chevron-hint {
     animation: none;
   }
 }
