@@ -124,6 +124,77 @@ export default function DataCenterAtlasPage() {
           </ul>
         </section>
 
+        <section>
+          <h2 className="mb-4 text-xs uppercase tracking-[0.16em] opacity-40">
+            AG Grid
+          </h2>
+          <div className="space-y-5 text-[15px] leading-relaxed opacity-80">
+            <p>
+              The tables on{" "}
+              <a
+                href="https://datacenteratlas.sefaoruc.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
+              >
+                Data Center Atlas
+              </a>{" "}
+              use{" "}
+              <a
+                href="https://www.ag-grid.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
+              >
+                AG Grid
+              </a>{" "}
+              Community (MIT). I use ag-grid-react and ag-grid-community, both
+              at v36.3. It runs every data table on{" "}
+              <a
+                href="https://datacenteratlas.sefaoruc.com/insights"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
+              >
+                /insights
+              </a>{" "}
+              and the story explorers, including{" "}
+              <a
+                href="https://datacenteratlas.sefaoruc.com/insights/who-owns-uk-internet"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
+              >
+                who owns the UK&apos;s internet
+              </a>
+              .
+            </p>
+            <p>
+              I register only the modules those tables need: ClientSideRowModel,
+              the text filter, the number filter, the quick filter, and cell
+              style. The rest of the library tree-shakes out.
+            </p>
+            <p>
+              I start from the Quartz theme and its dark color scheme, then
+              re-skin it with the Atlas palette through themeQuartz.withParams.
+              The background is #0B0B0B and the accent is orange, #F97316.
+            </p>
+            <p>
+              Every column sorts, resizes, and filters on its own. Text columns
+              get a text filter and number columns get a number filter. One
+              search box drives the quick filter, and that search reads the
+              formatted text on screen, such as &ldquo;up to 12,000&rdquo;,
+              rather than the raw number.
+            </p>
+            <p>
+              A custom cell renderer turns names into links to each site&apos;s
+              page. Tables of 12 rows or fewer use autoHeight. Longer ones get
+              a fixed height and scroll inside it. Cell text stays selectable,
+              so it can be copied.
+            </p>
+          </div>
+        </section>
+
         <section className="rounded-lg border border-foreground/10 p-5 sm:p-6">
           <p className="mb-2 text-xs uppercase tracking-[0.16em] opacity-40">
             Take it apart
