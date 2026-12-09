@@ -214,7 +214,7 @@ export default function SideProjectsPage() {
               operator sources.
             </p>
             <p className="mt-3 text-xs opacity-40">
-              data-center-atlas.sefa9620.workers.dev
+              datacenteratlas.sefaoruc.com
             </p>
           </div>
         </Link>
