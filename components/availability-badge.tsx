@@ -7,10 +7,11 @@ import {
   useId,
   useRef,
   useState,
+  type AnimationEvent as ReactAnimationEvent,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { ChevronDown, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { AvailabilityBadgeProps } from "@/types";
 
@@ -25,6 +26,8 @@ const WHAT_I_DO = [
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+const HINT_STORAGE_KEY = "availability-badge-hint-seen";
+
 const inlineLink =
   "underline decoration-foreground/20 underline-offset-4 transition hover:decoration-foreground/60";
 
@@ -32,6 +35,7 @@ export const AvailabilityBadge = memo(function AvailabilityBadge({
   className,
 }: AvailabilityBadgeProps) {
   const [open, setOpen] = useState(false);
+  const [hint, setHint] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -41,6 +45,18 @@ export const AvailabilityBadge = memo(function AvailabilityBadge({
   const close = useCallback((returnFocus: boolean) => {
     setOpen(false);
     if (returnFocus) buttonRef.current?.focus();
+  }, []);
+
+  // Nudge the chevron once so first-time visitors notice the control.
+  // Skipped when the visitor prefers reduced motion, and not repeated.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try {
+      if (localStorage.getItem(HINT_STORAGE_KEY) === "1") return;
+    } catch {
+      return;
+    }
+    setHint(true);
   }, []);
 
   // Move focus into the panel when it opens.
@@ -90,6 +106,16 @@ export const AvailabilityBadge = memo(function AvailabilityBadge({
     }
   };
 
+  const onHintAnimationEnd = (event: ReactAnimationEvent<HTMLSpanElement>) => {
+    if (event.animationName !== "availability-chevron-hint") return;
+    setHint(false);
+    try {
+      localStorage.setItem(HINT_STORAGE_KEY, "1");
+    } catch {
+      // Storage can be blocked; the control still works without the hint.
+    }
+  };
+
   return (
     <div ref={rootRef} className={cn("relative", className)}>
       <button
@@ -98,14 +124,16 @@ export const AvailabilityBadge = memo(function AvailabilityBadge({
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label="Open to new opportunities, show details"
         className={cn(
-          "inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1 text-xs font-medium tracking-tight",
-          "border border-foreground/10 hover:border-foreground/20",
-          "hover:bg-foreground/5 active:bg-foreground/8",
-          "transition-all cursor-pointer",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20",
-          open && "border-foreground/20 bg-foreground/5"
+          "group inline-flex max-w-full cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md",
+          "border border-foreground/25 bg-foreground/[0.03] px-2.5 py-1.5",
+          "text-xs font-medium tracking-tight",
+          "transition-[background-color,border-color,transform] duration-150",
+          "hover:border-foreground/45 hover:bg-foreground/[0.07]",
+          "active:border-foreground/50 active:bg-foreground/[0.11]",
+          "motion-safe:active:scale-[0.98]",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2",
+          open && "border-foreground/45 bg-foreground/[0.07]"
         )}
       >
         <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
@@ -113,7 +141,24 @@ export const AvailabilityBadge = memo(function AvailabilityBadge({
           <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-30 animate-pulse"></span>
           <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
         </span>
-        <span className="opacity-75">Open to new opportunities</span>
+        <span className="opacity-90 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-expanded:opacity-100">
+          Open to new opportunities
+        </span>
+        <span
+          aria-hidden="true"
+          onAnimationEnd={onHintAnimationEnd}
+          className={cn("inline-flex", hint && "availability-chevron-hint")}
+        >
+          <ChevronDown
+            className={cn(
+              "size-3.5 shrink-0 opacity-60 transition-[transform,opacity] duration-200",
+              "group-hover:opacity-100 group-focus-visible:opacity-100",
+              "motion-reduce:transition-none",
+              open && "rotate-180 opacity-100"
+            )}
+            strokeWidth={2.25}
+          />
+        </span>
       </button>
 
       <div
