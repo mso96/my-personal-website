@@ -65,7 +65,7 @@ export default function DataCenterAtlasPage() {
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <a
-            href="https://data-center-atlas.sefa9620.workers.dev"
+            href="https://datacenteratlas.sefaoruc.com"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex rounded-md border border-foreground/15 px-3 py-2 text-sm transition hover:border-foreground/25 hover:bg-foreground/[0.04]"
