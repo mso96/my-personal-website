@@ -117,6 +117,34 @@ export default function SideProjectsPage() {
         </Link>
 
         <Link
+          href="/side-projects/data-center-atlas"
+          className="group overflow-hidden rounded-lg border border-foreground/10 bg-background transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-[0_14px_38px_rgba(0,0,0,0.07)]"
+        >
+          <div className="aspect-[1.91/1] overflow-hidden border-b border-foreground/10 bg-foreground/[0.035]">
+            <img
+              src="/side-projects/data-center-atlas.jpg"
+              alt="Data Center Atlas map of UK data centers"
+              className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.025]"
+            />
+          </div>
+          <div className="p-4">
+            <p className="mb-2 text-xs uppercase tracking-[0.16em] opacity-35">
+              map experiment
+            </p>
+            <h2 className="text-[15px] font-medium tracking-tight">
+              Data Center Atlas
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed opacity-65">
+              A map of data centers, focused on the UK, built from official
+              operator sources.
+            </p>
+            <p className="mt-3 text-xs opacity-40">
+              datacenteratlas.sefaoruc.com
+            </p>
+          </div>
+        </Link>
+
+        <Link
           href="/side-projects/company-radar"
           className="group overflow-hidden rounded-lg border border-foreground/10 bg-background transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-[0_14px_38px_rgba(0,0,0,0.07)]"
         >
@@ -188,34 +216,6 @@ export default function SideProjectsPage() {
               deeply serious AI television report.
             </p>
             <p className="mt-3 text-xs opacity-40">View project →</p>
-          </div>
-        </Link>
-
-        <Link
-          href="/side-projects/data-center-atlas"
-          className="group overflow-hidden rounded-lg border border-foreground/10 bg-background transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-[0_14px_38px_rgba(0,0,0,0.07)]"
-        >
-          <div className="aspect-[1.91/1] overflow-hidden border-b border-foreground/10 bg-foreground/[0.035]">
-            <img
-              src="/side-projects/data-center-atlas.jpg"
-              alt="Data Center Atlas map of UK data centers"
-              className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.025]"
-            />
-          </div>
-          <div className="p-4">
-            <p className="mb-2 text-xs uppercase tracking-[0.16em] opacity-35">
-              map experiment
-            </p>
-            <h2 className="text-[15px] font-medium tracking-tight">
-              Data Center Atlas
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed opacity-65">
-              A map of data centers, focused on the UK, built from official
-              operator sources.
-            </p>
-            <p className="mt-3 text-xs opacity-40">
-              datacenteratlas.sefaoruc.com
-            </p>
           </div>
         </Link>
 

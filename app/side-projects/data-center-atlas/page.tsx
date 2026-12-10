@@ -1,17 +1,21 @@
 import Container from "@/components/shared/container";
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 export const dynamic = "force-static";
 
+const description =
+  "A map of UK data centres built from official sources, with ownership, grid and energy data. Every figure is sourced, and gaps stay empty.";
+const atlas = "https://datacenteratlas.sefaoruc.com";
+const repo = "https://github.com/mso96/data-center-atlas";
+
 export const metadata: Metadata = {
   title: "Data Center Atlas",
-  description:
-    "A map of data centers, focused on the UK, built from official operator sources.",
+  description,
   openGraph: {
     title: "Data Center Atlas | Sefa Oruc",
-    description:
-      "A map of data centers, focused on the UK, built from official operator sources.",
+    description,
     url: "https://sefaoruc.com/side-projects/data-center-atlas",
     images: [
       {
@@ -25,8 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Data Center Atlas | Sefa Oruc",
-    description:
-      "A map of data centers, focused on the UK, built from official operator sources.",
+    description,
     images: ["/side-projects/data-center-atlas.jpg"],
   },
   alternates: {
@@ -34,13 +37,116 @@ export const metadata: Metadata = {
   },
 };
 
-const features = [
-  "A MapLibre globe with clustered facilities on OpenFreeMap Dark",
-  "Search and filters for narrowing down the map",
-  "Selection kept in sync with the URL",
-  "Separate Overview, Specs, and Location pages for every mapped facility",
-  "A replaceable repository with demo, SQLite, and D1 options",
+const linkClass =
+  "underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground";
+
+function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={linkClass}
+    >
+      {children}
+    </a>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="space-y-5">
+      <h2 className="text-lg font-medium tracking-tight">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Prose({ children }: { children: ReactNode }) {
+  return (
+    <div className="space-y-4 text-[15px] leading-relaxed opacity-80">
+      {children}
+    </div>
+  );
+}
+
+function BulletList({ children }: { children: ReactNode }) {
+  return (
+    <ul className="list-disc space-y-2 pl-5 text-[15px] leading-relaxed opacity-80 marker:opacity-40">
+      {children}
+    </ul>
+  );
+}
+
+function Rows({
+  rows,
+  labelWidth = "sm:grid-cols-[9rem_1fr]",
+}: {
+  rows: readonly (readonly [string, ReactNode])[];
+  labelWidth?: string;
+}) {
+  return (
+    <ul className="divide-y divide-foreground/10 border-y border-foreground/10">
+      {rows.map(([label, value]) => (
+        <li
+          key={label}
+          className={`grid gap-1 py-3.5 text-sm leading-relaxed sm:gap-3 ${labelWidth}`}
+        >
+          <span className="opacity-40">{label}</span>
+          <span className="opacity-75">{value}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const counts = [
+  ["Sites on the map", "239"],
+  ["In London", "102"],
+  ["Open today", "218"],
+  ["Planned or under construction", "20"],
+  ["Closed", "1"],
 ] as const;
+
+const features: ReactNode[] = [
+  <>
+    <ExternalLink href={`${atlas}/insights/who-owns-uk-internet`}>
+      Who owns the UK&apos;s internet?
+    </ExternalLink>{" "}
+    traces each site up through Companies House to its ultimate owner, as a
+    tree.
+  </>,
+  <>
+    A <ExternalLink href={`${atlas}/timeline`}>timeline</ExternalLink> of
+    when sites opened.
+  </>,
+  <>
+    A quiz:{" "}
+    <ExternalLink href={`${atlas}/quiz`}>
+      How much of your internet is foreign?
+    </ExternalLink>
+  </>,
+  <>
+    A heatmap by{" "}
+    <ExternalLink href={`${atlas}/?view=heatmap`}>number of sites</ExternalLink>{" "}
+    or by{" "}
+    <ExternalLink href={`${atlas}/?view=heatmap-mw`}>
+      published megawatts
+    </ExternalLink>
+    .
+  </>,
+  <>
+    <ExternalLink href={`${repo}/issues/new/choose`}>Report an error</ExternalLink>{" "}
+    or{" "}
+    <ExternalLink href={`${repo}/issues/new/choose`}>
+      add a data center
+    </ExternalLink>
+    . I only change something when the report links to an official source.
+  </>,
+  <>
+    The <ExternalLink href={repo}>source code</ExternalLink> is on GitHub.
+  </>,
+];
 
 export default function DataCenterAtlasPage() {
   return (
@@ -65,7 +171,7 @@ export default function DataCenterAtlasPage() {
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <a
-            href="https://datacenteratlas.sefaoruc.com"
+            href={atlas}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex rounded-md border border-foreground/15 px-3 py-2 text-sm transition hover:border-foreground/25 hover:bg-foreground/[0.04]"
@@ -73,7 +179,7 @@ export default function DataCenterAtlasPage() {
             Visit Data Center Atlas
           </a>
           <a
-            href="https://github.com/mso96/data-center-atlas"
+            href={repo}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex rounded-md border border-foreground/15 px-3 py-2 text-sm transition hover:border-foreground/25 hover:bg-foreground/[0.04]"
@@ -91,28 +197,82 @@ export default function DataCenterAtlasPage() {
         />
       </div>
 
-      <div className="max-w-2xl space-y-9">
-        <section className="space-y-5 text-[15px] leading-relaxed opacity-80">
-          <p>
-            The map uses OpenFreeMap Dark and MapLibre for the globe and
-            clusters. The selected facility stays in sync with the URL, and
-            search and filters help narrow things down.
-          </p>
-          <p>
-            The data sits behind a replaceable repository, so the same app can
-            run on demo data, SQLite, or Cloudflare D1. A clean checkout starts
-            in demo mode until the documented import is reproduced.
-          </p>
-        </section>
+      <div className="max-w-2xl space-y-12">
+        <Section title="What it is">
+          <Prose>
+            <p>
+              <ExternalLink href={atlas}>Data Center Atlas</ExternalLink> is a
+              map of the data centres in the UK. I wanted to know where they
+              are, who owns them and how much power they use. I couldn&apos;t
+              find one place that answered that with sources, so I built it.
+            </p>
+          </Prose>
+          <Rows rows={counts} labelWidth="sm:grid-cols-[14rem_1fr]" />
+        </Section>
 
-        <section>
-          <h2 className="mb-4 text-xs uppercase tracking-[0.16em] opacity-40">
-            What it does
-          </h2>
+        <Section title="How I built it">
+          <Prose>
+            <p>
+              It&apos;s a Next.js app on Cloudflare Workers, with the data in
+              Cloudflare D1. I never overwrite the live database. To publish new
+              data, I create a new D1 database and point the app at it. The map
+              uses MapLibre.
+            </p>
+            <p>
+              I did the research with Claude Code agents. Each site has a
+              research profile, and every fact in it points to a source.
+            </p>
+          </Prose>
+        </Section>
+
+        <Section title="Where the data comes from">
+          <BulletList>
+            <li>Operator websites.</li>
+            <li>Companies House, for the chain of companies that owns each site.</li>
+            <li>
+              Permit registers from the Environment Agency, SEPA and Natural
+              Resources Wales.
+            </li>
+            <li>UK Power Networks open data, for the grid.</li>
+            <li>
+              EPC and DEC energy certificates. I matched them to 102 sites by
+              hand.
+            </li>
+            <li>Ofgem, DESNZ and GOV.UK, for the power stories.</li>
+          </BulletList>
+        </Section>
+
+        <Section title="How I calculate things">
+          <Prose>
+            <p>
+              The rule is no estimates. Every figure comes from a source. If
+              there is no source, the field stays empty. Each chart says how
+              many sites it is based on.
+            </p>
+          </Prose>
+          <BulletList>
+            <li>
+              41 of the 239 sites have a published capacity, 454 MW in total.
+              The heatmap&apos;s MW mode uses only those 41.
+            </li>
+            <li>
+              Only 36 of the 239 sites have a sourced opening year. The
+              timeline shows the rest as grey dots instead of guessing.
+            </li>
+            <li>
+              In the UK Power Networks area (London, the South East and the
+              East of England), 7,386 MVA of data centre
+              connections are waiting to connect. 1,184 MVA is connected today.
+              The queue is 6.2 times bigger.
+            </li>
+          </BulletList>
+        </Section>
+
+        <Section title="What it does">
           <ul className="divide-y divide-foreground/10 border-y border-foreground/10">
             {features.map((feature, index) => (
               <li
-                key={feature}
+                key={index}
                 className="grid grid-cols-[2rem_1fr] gap-3 py-3.5 text-sm leading-relaxed"
               >
                 <span className="opacity-30">
@@ -122,78 +282,22 @@ export default function DataCenterAtlasPage() {
               </li>
             ))}
           </ul>
-        </section>
+        </Section>
 
-        <section>
-          <h2 className="mb-4 text-xs uppercase tracking-[0.16em] opacity-40">
-            AG Grid
-          </h2>
-          <div className="space-y-5 text-[15px] leading-relaxed opacity-80">
+        <Section title="How I use AG Grid">
+          <Prose>
             <p>
               The tables on{" "}
-              <a
-                href="https://datacenteratlas.sefaoruc.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
-              >
-                Data Center Atlas
-              </a>{" "}
-              use{" "}
-              <a
-                href="https://www.ag-grid.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
-              >
-                AG Grid
-              </a>{" "}
-              Community (MIT). I use ag-grid-react and ag-grid-community, both
-              at v36.3. It runs every data table on{" "}
-              <a
-                href="https://datacenteratlas.sefaoruc.com/insights"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
-              >
-                /insights
-              </a>{" "}
-              and the story explorers, including{" "}
-              <a
-                href="https://datacenteratlas.sefaoruc.com/insights/who-owns-uk-internet"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
-              >
-                who owns the UK&apos;s internet
-              </a>
-              .
+              <ExternalLink href={`${atlas}/insights`}>/insights</ExternalLink>{" "}
+              and the story pages use{" "}
+              <ExternalLink href="https://www.ag-grid.com">AG Grid</ExternalLink>{" "}
+              Community (MIT). Every column sorts and filters. A search box
+              filters the whole table. Site names link to their pages. On the
+              story pages, clicking a bar in the chart filters the table.
             </p>
-            <p>
-              I register only the modules those tables need: ClientSideRowModel,
-              the text filter, the number filter, the quick filter, and cell
-              style. The rest of the library tree-shakes out.
-            </p>
-            <p>
-              I start from the Quartz theme and its dark color scheme, then
-              re-skin it with the Atlas palette through themeQuartz.withParams.
-              The background is #0B0B0B and the accent is orange, #F97316.
-            </p>
-            <p>
-              Every column sorts, resizes, and filters on its own. Text columns
-              get a text filter and number columns get a number filter. One
-              search box drives the quick filter, and that search reads the
-              formatted text on screen, such as &ldquo;up to 12,000&rdquo;,
-              rather than the raw number.
-            </p>
-            <p>
-              A custom cell renderer turns names into links to each site&apos;s
-              page. Tables of 12 rows or fewer use autoHeight. Longer ones get
-              a fixed height and scroll inside it. Cell text stays selectable,
-              so it can be copied.
-            </p>
-          </div>
-        </section>
+            <p>Thanks to Sylwia for her help with AG Grid.</p>
+          </Prose>
+        </Section>
 
         <section className="rounded-lg border border-foreground/10 p-5 sm:p-6">
           <p className="mb-2 text-xs uppercase tracking-[0.16em] opacity-40">
@@ -204,7 +308,7 @@ export default function DataCenterAtlasPage() {
             GitHub.
           </p>
           <a
-            href="https://github.com/mso96/data-center-atlas"
+            href={repo}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-5 inline-flex items-center rounded-md bg-foreground px-3.5 py-2 text-sm font-medium text-background transition-opacity hover:opacity-80"
